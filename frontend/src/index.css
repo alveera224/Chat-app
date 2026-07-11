@@ -1,0 +1,350 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+:root {
+  --bg-color: #f3f4f6;
+  --panel-bg: #ffffff;
+  --primary-color: #007aff;
+  --primary-hover: #0062cc;
+  --text-primary: #1f2937;
+  --text-secondary: #6b7280;
+  --own-message-bg: #007aff;
+  --other-message-bg: #e5e5ea;
+  --border-color: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* App Wrapper */
+.app-wrapper {
+  width: 100%;
+  max-width: 500px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 500px) {
+  .app-wrapper {
+    height: 90vh;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+}
+
+/* Panels */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-color);
+}
+
+/* Login Component */
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.login-container .glass-panel {
+  padding: 40px;
+  border-radius: 20px;
+  width: 100%;
+  text-align: center;
+  animation: fadeIn 0.4s ease-out;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.login-container h1 {
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Shared Inputs and Buttons */
+.modern-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: #f9fafb;
+  color: var(--text-primary);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.modern-input:focus {
+  border-color: var(--primary-color);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+}
+
+.modern-button {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary-color);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.modern-button:hover {
+  background: var(--primary-hover);
+}
+
+.modern-button:active {
+  transform: scale(0.98);
+}
+
+/* Chat Component */
+.chat-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--panel-bg);
+}
+
+.chat-header {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+}
+
+.header-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.online-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #34c759;
+}
+
+.chat-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.active-users-count {
+  font-size: 12px;
+  color: #34c759;
+  font-weight: 500;
+}
+
+.logout-button {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  font-weight: 500;
+  font-size: 14px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.logout-button:hover {
+  opacity: 0.7;
+}
+
+.messages-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #ffffff;
+}
+
+.messages-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.messages-container::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 10px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 50px;
+}
+
+.typing-indicator {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-style: italic;
+  padding-left: 10px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.message-input-form {
+  padding: 16px;
+  display: flex;
+  gap: 10px;
+  border-top: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.send-button {
+  padding: 14px 20px;
+}
+
+/* Message Component */
+.message-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-width: 75%;
+  animation: slideUp 0.2s ease-out;
+}
+
+.own-message {
+  align-self: flex-end;
+}
+
+.other-message {
+  align-self: flex-start;
+}
+
+.message-sender {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+  margin-left: 12px;
+}
+
+.message-content-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.own-message .message-content-row {
+  flex-direction: row-reverse;
+}
+
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.own-message .message-bubble {
+  background: var(--own-message-bg);
+  border-bottom-right-radius: 4px;
+  color: white;
+}
+
+.other-message .message-bubble {
+  background: var(--other-message-bg);
+  border-bottom-left-radius: 4px;
+  color: var(--text-primary);
+}
+
+.message-text {
+  font-size: 15px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.message-time {
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.own-message .message-time {
+  color: rgba(255,255,255,0.8);
+}
+
+.message-status {
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.status-delivered {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.status-read {
+  color: #a7f3d0;
+  text-shadow: 0 0 2px rgba(167, 243, 208, 0.5);
+}
+
+.remove-message-btn {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.message-wrapper:hover .remove-message-btn {
+  opacity: 1;
+}
+
+.remove-message-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
